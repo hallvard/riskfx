@@ -575,11 +575,12 @@ public class PlayApp extends Application {
       return;
     }
     var end = new Button("End the game");
+    var restart = new Button("Restart game");
     var keep = new Button("Keep playing");
-    for (var button : new Button[] {end, keep}) {
+    for (var button : new Button[] {end, restart, keep}) {
       button.setMinHeight(40);
     }
-    var question = new VBox(10, new Label("End this game?"), new HBox(8, end, keep));
+    var question = new VBox(10, new Label("End this game?"), new HBox(8, end, restart, keep));
     question.setPadding(new Insets(12));
     question.setStyle("-fx-background-color: -fx-background; -fx-border-color: gray; -fx-background-radius: 4; -fx-border-radius: 4;");
     var popup = new Popup();
@@ -589,8 +590,22 @@ public class PlayApp extends Application {
       popup.hide();
       stopGame();
     });
+    restart.setOnAction(_ -> {
+      popup.hide();
+      restartGame();
+    });
     keep.setOnAction(_ -> popup.hide());
     togglePopup(popup, stopButton, 0);
+  }
+
+  /** Ends the game that is going and starts a new one, as the end button followed by Play: with a new deal and new dice. */
+  void restartGame() {
+    if (idle()) {
+      return;
+    }
+    stopGame();
+    lastHumanMove = null;
+    startNewGame();
   }
 
   /** Stops the game that is going: it stays as it is on the table, and a new one can be set up and started. */
